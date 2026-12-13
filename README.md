@@ -1,6 +1,8 @@
 # niljub.github.io
 
-Personal portfolio served by GitHub Pages from the root of `main`. There is no build step; open `index.html` to preview it locally.
+Personal portfolio and project status page served by GitHub Pages from the root of `main`. There is no build step. From the repository root, run `python -m http.server 8000` and open `http://localhost:8000` to preview it.
+
+`index.html` contains the dated GitHub snapshot and status legend, `styles.css` handles both color schemes, and `status.js` refreshes the rows from the public GitHub REST API. The 15-minute session cache also prevents repeated requests after a failure. The page works from the HTML snapshot with JavaScript off or the API unavailable.
 
 ## Custom domain
 

@@ -4,75 +4,132 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>niljub — Platform Engineer &amp; Projects</title>
+  <title>niljub — Project status</title>
   <meta name="description" content="niljub is a Platform Engineer at Deutsche Börse, based in Germany. Explore pic2stl, nightcoremaker, and mu1.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="niljub">
-  <meta property="og:title" content="niljub — Platform Engineer &amp; Projects">
+  <meta property="og:title" content="niljub — Project status">
   <meta property="og:description" content="Personal portfolio of niljub, Platform Engineer at Deutsche Börse.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script src="status.js" defer></script>
 </head>
 <body>
   <header class="site-header frame">
-    <a class="wordmark" href="#about"><span aria-hidden="true">~/</span> niljub</a>
+    <span class="masthead"><span class="masthead-mark" aria-hidden="true">▦</span> Project status</span>
     <a href="https://github.com/niljub">GitHub <span aria-hidden="true">↗</span></a>
   </header>
 
   <main class="frame">
-    <section class="intro" id="about" aria-labelledby="name">
+    <section class="intro" aria-labelledby="name">
       <div>
-        <p class="eyebrow">01 / About</p>
-        <h1 id="name">niljub<span aria-hidden="true">.</span></h1>
+        <h1 id="name">niljub</h1>
         <p class="tagline">I can speak 11 languages. German, English and Binary.</p>
         <p class="bio">Platform Engineer at Deutsche Börse, based in Germany.</p>
       </div>
       <img class="avatar" src="avatar.png" width="192" height="192" alt="niljub’s GitHub avatar">
     </section>
 
+    <div class="summary" data-status="active">
+      <span class="summary-icon" aria-hidden="true">✓</span>
+      <p class="summary-title">All systems operational</p>
+      <div class="summary-details">
+        <p class="summary-count">3 / 3 services operational</p>
+        <p class="snapshot"><span class="source">Snapshot as of</span> <time class="checked" datetime="2026-12-13">2026-12-13</time></p>
+      </div>
+    </div>
+
     <section class="projects" aria-labelledby="project-heading">
-      <p class="eyebrow">02 / Projects</p>
-      <h2 id="project-heading">Selected work</h2>
-      <ul class="project-grid" role="list">
-        <li class="project">
-          <div class="art art-model" aria-hidden="true">
-            <svg viewBox="0 0 120 88" fill="none">
-              <path d="M60 10 92 28v32L60 78 28 60V28l32-18Z M28 28l32 18 32-18 M60 46v32 M44 19l32 18v32 M28 44l32 18 32-18 M76 19 44 37v32" />
-            </svg>
-          </div>
-          <div class="project-body">
+      <div class="section-heading">
+        <h2 id="project-heading">Services</h2>
+        <a href="#legend">How to read this <span aria-hidden="true">↓</span></a>
+      </div>
+      <ul class="service-list" role="list">
+        <li class="service" data-repo="pic2stl" data-status="idle">
+          <div class="service-info">
             <h3><a href="https://github.com/niljub/pic2stl">pic2stl <span aria-hidden="true">↗</span></a></h3>
             <p>Python package that converts images to 3D STL models.</p>
-            <p class="project-meta"><span>Python</span><span><span aria-hidden="true">★</span> 11 stars</span></p>
+          </div>
+          <div class="service-state">
+            <p class="state"><span class="state-icon" aria-hidden="true">○</span> <span class="state-label">Operational (idle)</span></p>
+            <p class="snapshot"><span class="source">Snapshot as of</span> <time class="checked" datetime="2026-12-13">2026-12-13</time></p>
+          </div>
+          <dl class="facts">
+            <div><dt>Language</dt><dd>Python</dd></div>
+            <div><dt>Last push</dt><dd><time class="pushed" datetime="2026-02-09T00:32:44Z">2026-02-09</time></dd></div>
+            <div><dt>Stars</dt><dd class="stars">11</dd></div>
+          </dl>
+          <div class="activity">
+            <p class="activity-heading"><span>Commit activity</span><span class="commit-total">45 commits shown</span></p>
+            <svg class="bars" viewBox="0 0 480 36" preserveAspectRatio="none" role="img" data-counts="2024-05:31 2024-07:6 2025-06:8" aria-label="January 2023 to December 2026. May 2024: 31, July 2024: 6, June 2025: 8. No commits shown in other months.">
+              <path class="chart-unchecked" />
+              <path class="chart-baseline" d="M0 35H480" />
+              <path class="chart-columns" d="M165 35V1 M185 35V28.42 M295 35V26.23" />
+            </svg>
+            <p class="chart-range"><time datetime="2023-01">2023-01</time><time datetime="2026-12">2026-12</time></p>
           </div>
         </li>
-        <li class="project">
-          <div class="art art-audio" aria-hidden="true">
-            <svg viewBox="0 0 120 88" fill="none">
-              <path d="M12 44h12m9-9v18m9-27v36m9-46v56m9-66v76m9-62v48m9-38v28m9-23v18m9-9h12" />
-            </svg>
-          </div>
-          <div class="project-body">
+        <li class="service" data-repo="nightcoremaker" data-status="idle">
+          <div class="service-info">
             <h3><a href="https://github.com/niljub/nightcoremaker">nightcoremaker <span aria-hidden="true">↗</span></a></h3>
-            <p>A web app for adjusting an audio file’s speed and pitch and downloading the result.</p>
-            <p class="project-meta">Svelte</p>
+            <p>A web app for adjusting an audio file's speed and pitch and downloading the result.</p>
+          </div>
+          <div class="service-state">
+            <p class="state"><span class="state-icon" aria-hidden="true">○</span> <span class="state-label">Operational (idle)</span></p>
+            <p class="snapshot"><span class="source">Snapshot as of</span> <time class="checked" datetime="2026-12-13">2026-12-13</time></p>
+          </div>
+          <dl class="facts">
+            <div><dt>Language</dt><dd>Svelte</dd></div>
+            <div><dt>Last push</dt><dd><time class="pushed" datetime="2026-02-08T20:49:50Z">2026-02-08</time></dd></div>
+            <div><dt>Stars</dt><dd class="stars">0</dd></div>
+          </dl>
+          <div class="activity">
+            <p class="activity-heading"><span>Commit activity</span><span class="commit-total">3 commits shown</span></p>
+            <svg class="bars" viewBox="0 0 480 36" preserveAspectRatio="none" role="img" data-counts="2023-09:2 2024-08:1" aria-label="January 2023 to December 2026. September 2023: 2, August 2024: 1. No commits shown in other months.">
+              <path class="chart-unchecked" />
+              <path class="chart-baseline" d="M0 35H480" />
+              <path class="chart-columns" d="M85 35V32 M195 35V32" />
+            </svg>
+            <p class="chart-range"><time datetime="2023-01">2023-01</time><time datetime="2026-12">2026-12</time></p>
           </div>
         </li>
-        <li class="project">
-          <div class="art art-processor" aria-hidden="true">
-            <svg viewBox="0 0 120 88" fill="none">
-              <rect x="36" y="20" width="48" height="48" rx="4" />
-              <rect x="49" y="33" width="22" height="22" rx="2" />
-              <path d="M24 32h12m-12 12h12m-12 12h12m48-24h12m-12 12h12m-12 12h12M48 8v12m12-12v12m12-12v12M48 68v12m12-12v12m12-12v12" />
-            </svg>
-          </div>
-          <div class="project-body">
+        <li class="service" data-repo="mu1" data-status="idle">
+          <div class="service-info">
             <h3><a href="https://github.com/niljub/mu1">mu1 <span aria-hidden="true">↗</span></a></h3>
             <p>A graphical simulator that shows how the mu1 processor executes instructions step by step.</p>
-            <p class="project-meta">JavaScript</p>
+          </div>
+          <div class="service-state">
+            <p class="state"><span class="state-icon" aria-hidden="true">○</span> <span class="state-label">Operational (idle)</span></p>
+            <p class="snapshot"><span class="source">Snapshot as of</span> <time class="checked" datetime="2026-12-13">2026-12-13</time></p>
+          </div>
+          <dl class="facts">
+            <div><dt>Language</dt><dd>JavaScript</dd></div>
+            <div><dt>Last push</dt><dd><time class="pushed" datetime="2023-10-30T12:34:47Z">2023-10-30</time></dd></div>
+            <div><dt>Stars</dt><dd class="stars">0</dd></div>
+          </dl>
+          <div class="activity">
+            <p class="activity-heading"><span>Commit activity</span><span class="commit-total">8 commits shown</span></p>
+            <svg class="bars" viewBox="0 0 480 36" preserveAspectRatio="none" role="img" data-counts="2023-10:8" aria-label="January 2023 to December 2026. October 2023: 8. No commits shown in other months.">
+              <path class="chart-unchecked" />
+              <path class="chart-baseline" d="M0 35H480" />
+              <path class="chart-columns" d="M95 35V26.23" />
+            </svg>
+            <p class="chart-range"><time datetime="2023-01">2023-01</time><time datetime="2026-12">2026-12</time></p>
           </div>
         </li>
       </ul>
+    </section>
+
+    <section class="legend" id="legend" aria-labelledby="legend-heading">
+      <h2 id="legend-heading">Status legend</h2>
+      <ul class="legend-states" role="list">
+        <li data-status="active"><strong class="state"><span class="state-icon" aria-hidden="true">●</span> Operational (active)</strong><p>Public, unarchived, pushed within the last 90 days.</p></li>
+        <li data-status="idle"><strong class="state"><span class="state-icon" aria-hidden="true">○</span> Operational (idle)</strong><p>Public, unarchived, last push more than 90 days ago.</p></li>
+        <li data-status="archived"><strong class="state"><span class="state-icon" aria-hidden="true">■</span> Archived</strong><p>Marked archived on GitHub.</p></li>
+        <li data-status="unknown"><strong class="state"><span class="state-icon" aria-hidden="true">?</span> Unknown</strong><p>GitHub no longer lists the repository publicly. Its dated snapshot stays visible.</p></li>
+      </ul>
+      <p><strong>Source:</strong> GitHub supplies public repository status, archive status, last push and star count. Last push is repository-wide and can include changes outside the default branch. The summary counts active and idle as operational; it does not measure uptime. If a refresh fails, the dated snapshot stays visible.</p>
+      <p><strong>Activity:</strong> Each row shows monthly counts from up to 100 recent default-branch commits, filtered to the same 48 UTC months ending in the month of the check. Bars use a shared scale with a minimum height for nonzero counts. The total counts only commits shown in the chart. Dashed sections are outside the available history. Project names, descriptions and languages are static; all dates are UTC.</p>
     </section>
   </main>
 </body>
