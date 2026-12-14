@@ -73,3 +73,33 @@ In headless Chromium against `http://localhost:8000`, as in the previous spec:
 
 - New facts, contact channels or projects. Mini-demos, custom domain or `CNAME`, analytics, build tooling, dependencies, token-authenticated API use.
 - No commit or push without the user's OK.
+
+## Trim (2026-12-14)
+
+The user said the site "still looks super ai coded" and chose "keep it, just trim", keeping the commit-activity charts. This section supersedes the parts of this spec and of `status-page-redesign.md` that it contradicts (per-row snapshot labels, summary bar, status column, legend).
+
+### Changes
+
+- Remove the summary bar ("All systems operational", "3 / 3 services operational").
+- Remove the Status column. Active and idle are no longer shown. Archived or Unknown appear only as a small tag next to the project name, and only when that state applies.
+- Show the data date once: a small line at the bottom of the page that says when the data is from and updates when live data arrives. No per-row "Snapshot as of" labels.
+- Drop the "N commits shown" line above each chart. The sparklines, their range labels and their aria-labels stay.
+- Remove the status legend (`<details>`).
+- Remove the ↗ arrows from all links.
+- Headings use normal case with no letter-spacing. "Services" becomes "Projects".
+- Remove the profile quote bar, the background box behind the monogram (header and favicon), and the shaded table header band.
+- `<title>` and `og:title` become "niljub".
+
+### Unchanged
+
+- The green phosphor palette and light variant, the avatar, the `$ niljub status` h1.
+- The data logic: fetching, 15-minute cache, cooldown, 90-day rule, archived/unknown detection.
+- The phone stacking layout.
+- Accessibility: contrast AA, status never colour alone.
+
+### Done when
+
+- All of the above is visible at 1280px and 375px in dark and light mode.
+- Live refresh still updates dates, stars, charts and tags.
+- `node --check status.js` and `git diff --check` pass.
+- There are no console errors.

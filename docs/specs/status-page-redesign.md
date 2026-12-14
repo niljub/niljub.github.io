@@ -6,6 +6,8 @@ Status: agreed direction (option 1, "status page / ops console"), not yet built.
 
 The portfolio currently looks generic. Present it as a service status page, which suits a platform engineer, without adding any new facts about the person.
 
+> **Superseded in part (2026-12-14):** the "Trim" section of `terminal-console-redesign.md` removes the summary bar, the status column, the status legend and the per-row snapshot labels. Where this spec requires them (Concept, Honesty rule, Done when), the trim wins.
+
 ## Content (existing facts only)
 
 - Name: `niljub`

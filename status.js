@@ -1,16 +1,15 @@
 (() => {
   const rows = [...document.querySelectorAll(".service[data-repo]")];
-  const summary = document.querySelector(".summary");
-  const snapshotDate = summary.querySelector(".checked").dateTime;
+  const dataDate = document.querySelector(".data-date");
+  const checkedDate = dataDate.querySelector(".checked");
+  const snapshotDate = checkedDate.dateTime;
   const monthCount = 48;
   const commitLimit = 100;
   const day = 24 * 60 * 60 * 1000;
   const ttl = 15 * 60 * 1000;
-  const states = {
-    active: ["●", "Operational (active)"],
-    idle: ["○", "Operational (idle)"],
-    archived: ["■", "Archived"],
-    unknown: ["?", "Unknown"],
+  const statusTags = {
+    archived: "Archived",
+    unknown: "Unknown",
   };
   const monthFormat = new Intl.DateTimeFormat("en", {
     month: "long", year: "numeric", timeZone: "UTC",
@@ -144,7 +143,6 @@
     const blocks = "▁▂▃▄▅▆▇█";
     let glyphs = "";
     const labels = [];
-    let total = 0;
     const first = Math.max(start, activity.start);
     const last = Math.min(end, activity.end);
 
@@ -160,7 +158,6 @@
       }
       glyphs += blocks[Math.ceil(count * blocks.length / peak) - 1];
       labels.push(`${monthFormat.format(dateFromMonth(month))}: ${count}`);
-      total += count;
     }
 
     chart.firstElementChild.replaceChildren(...glyphs.split(/([▁-█]+)/).map((part, index) => {
@@ -181,43 +178,15 @@
     const dates = row.querySelectorAll(".chart-range time");
     dates[0].dateTime = dates[0].textContent = dateFromMonth(start).toISOString().slice(0, 7);
     dates[1].dateTime = dates[1].textContent = dateFromMonth(end).toISOString().slice(0, 7);
-    row.querySelector(".commit-total").textContent = `${total} ${total === 1 ? "commit" : "commits"} shown`;
   }
 
-  function setSource(element, label, date) {
-    const time = element.querySelector(".checked");
-    time.dateTime = date;
-    time.textContent = date.slice(0, 10);
-    element.querySelector(".source").textContent = label;
-  }
-
-  function updateSummary(live) {
-    const statuses = rows.map((row) => row.dataset.status);
-    const operational = statuses.filter((status) => status === "active" || status === "idle").length;
-    let status;
-    let icon;
-    let title;
-    if (operational === rows.length) {
-      status = "active";
-      icon = "✓";
-      title = "All systems operational";
-    } else if (statuses.includes("unknown")) {
-      status = "unknown";
-      [icon] = states.unknown;
-      title = "Some service statuses unknown";
-    } else {
-      status = "archived";
-      [icon] = states.archived;
-      title = "Archived services";
-    }
-    summary.dataset.status = status;
-    summary.querySelector(".summary-icon").textContent = icon;
-    summary.querySelector(".summary-title").textContent = title;
-    summary.querySelector(".summary-count").textContent = `${operational} / ${rows.length} services operational`;
-    if (live.length === rows.length) {
-      setSource(summary, "GitHub as of", new Date(Math.min(...live.map((result) => result.checked))).toISOString());
-    } else if (live.length) {
-      setSource(summary, "Mixed · snapshot as of", snapshotDate);
+  function updateDataDate(checks) {
+    if (!checks.length) return;
+    checkedDate.dateTime = new Date(Math.min(...checks.map((result) => result.checked))).toISOString();
+    checkedDate.textContent = checkedDate.dateTime.slice(0, 10);
+    dataDate.querySelector(".source").textContent = "GitHub checked on";
+    if (checks.length < rows.length || checks.some((result) => result.missing)) {
+      dataDate.querySelector(".data-note").textContent = ` (some rows from the snapshot of ${snapshotDate})`;
     }
   }
 
@@ -232,12 +201,11 @@
       pushed.dateTime = data.pushed;
       pushed.textContent = data.pushed.slice(0, 10);
       row.querySelector(".stars").textContent = data.stars;
-      setSource(row, "GitHub as of", new Date(checked).toISOString());
     }
-    const [icon, label] = states[state];
     row.dataset.status = state;
-    row.querySelector(".state-icon").textContent = icon;
-    row.querySelector(".state-label").textContent = label;
+    const tag = row.querySelector(".status-tag");
+    tag.textContent = statusTags[state] ?? "";
+    tag.hidden = !tag.textContent;
   }
 
   async function refresh() {
@@ -246,7 +214,7 @@
     for (const row of rows) results.push(await getRow(row.dataset.repo));
     rows.forEach((row, index) => renderRow(row, results[index]));
 
-    updateSummary(results.filter(Boolean));
+    updateDataDate(results.filter(Boolean));
     const activityChecks = results.filter((result) => result?.data);
     if (!activityChecks.length) return;
 
