@@ -1,6 +1,6 @@
 # Spec: About section and csportfolio row
 
-Status: agreed (2026-12-14), not yet built. Builds on `status-page-redesign.md` and `terminal-console-redesign.md`, including its Trim section.
+Status: built and live in `dff380c` (agreed 2026-12-14). Builds on `status-page-redesign.md` and `terminal-console-redesign.md`, including its Trim section.
 
 ## Goal
 

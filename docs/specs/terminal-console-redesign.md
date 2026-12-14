@@ -1,6 +1,6 @@
 # Spec: terminal console redesign
 
-Status: agreed direction ("Terminal console"), not yet built. Builds on `status-page-redesign.md`.
+Status: built and live in `26190cc`; palette changed in `6d9acbb`; trimmed in `f4eae7c` (see the Trim section, which overrides older sections; the About section and csportfolio row are in `about-and-csportfolio.md`). Builds on `status-page-redesign.md`.
 
 ## Goal
 

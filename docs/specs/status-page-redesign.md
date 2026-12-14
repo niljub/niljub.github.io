@@ -1,6 +1,6 @@
 # Spec: status-page redesign
 
-Status: agreed direction (option 1, "status page / ops console"), not yet built. Option 3's live mini-demos are out.
+Status: built and live in `c176eb3` (option 1, "status page / ops console"); later trimmed in `f4eae7c`, see the note below. Option 3's live mini-demos are out.
 
 ## Goal
 
