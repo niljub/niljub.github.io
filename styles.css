@@ -106,7 +106,7 @@ h1 {
   font-size: .75rem;
 }
 
-.checked, .pushed { white-space: nowrap; }
+.data-date time, .pushed { white-space: nowrap; }
 
 h2 {
   margin-bottom: .65rem;
