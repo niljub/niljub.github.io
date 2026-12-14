@@ -1,5 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="8" fill="#29241f"/>
-  <path d="M13 44V24l16 8v12m15-20v17a10 10 0 0 1-10 10h-5" fill="none" stroke="#ffb571" stroke-width="5" stroke-linecap="square" stroke-linejoin="round"/>
-  <path d="M41.5 13h5v5h-5z" fill="#70dbc4"/>
+  <style>
+    :root {
+      --band: #142014;
+      --accent: #59ff38;
+      --signal: #d3ff53;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --band: #e1efda;
+        --accent: #126514;
+        --signal: #485600;
+      }
+    }
+  </style>
+  <rect width="64" height="64" rx="8" fill="var(--band)"/>
+  <path d="M13 44V24l16 8v12m15-20v17a10 10 0 0 1-10 10h-5" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="square" stroke-linejoin="round"/>
+  <path d="M41.5 13h5v5h-5z" fill="var(--signal)"/>
 </svg>

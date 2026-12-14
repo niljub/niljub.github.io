@@ -12,7 +12,7 @@ The live status page still looks generic. Keep what it says and how it works, an
 
 ## What will change
 
-- **Overall look:** mostly monospace, dark-first, with a light variant under `prefers-color-scheme: light`. No boxed cards and no cream background. System font stacks only.
+- **Overall look:** mostly monospace, with phosphor-green ink and bright green accents on near-black. Under `prefers-color-scheme: light`, use dark green ink on pale green paper. Use dimmer greens for secondary text, rules and zero-activity marks, yellow-green for healthy status, and red-orange only where attention is needed. No boxed cards, glow, scanlines or text shadows. System font stacks only.
 - **Layout, top to bottom:**
   1. A prompt line, e.g. `$ niljub status`.
   2. A table of services (one row per project) with name (link to the repo), one-line description, status (shape plus text label), language, last push and activity.
