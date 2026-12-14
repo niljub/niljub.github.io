@@ -83,6 +83,14 @@ h1 {
 
 .profile p + p { margin-top: .25rem; }
 
+.about {
+  max-width: 70ch;
+  margin-bottom: 1.75rem;
+  font-size: .9375rem;
+}
+
+.about p + p { margin-top: .5rem; }
+
 .avatar {
   grid-area: avatar;
   width: clamp(3rem, 9.5vw, 7rem);

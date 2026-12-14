@@ -1,5 +1,6 @@
 (() => {
-  const rows = [...document.querySelectorAll(".service[data-repo]")];
+  const rows = [...document.querySelectorAll(".service")];
+  const publicRowCount = rows.filter((row) => row.dataset.repo).length;
   const dataDate = document.querySelector(".data-date");
   const checkedDate = dataDate.querySelector(".checked");
   const snapshotDate = checkedDate.dateTime;
@@ -185,7 +186,7 @@
     checkedDate.dateTime = new Date(Math.min(...checks.map((result) => result.checked))).toISOString();
     checkedDate.textContent = checkedDate.dateTime.slice(0, 10);
     dataDate.querySelector(".source").textContent = "GitHub checked on";
-    if (checks.length < rows.length || checks.some((result) => result.missing)) {
+    if (checks.length < publicRowCount || checks.some((result) => result.missing)) {
       dataDate.querySelector(".data-note").textContent = ` (some rows from the snapshot of ${snapshotDate})`;
     }
   }
@@ -211,7 +212,7 @@
   async function refresh() {
     const results = [];
     // Queue requests so a rate-limit response can stop the rest.
-    for (const row of rows) results.push(await getRow(row.dataset.repo));
+    for (const row of rows) results.push(row.dataset.repo ? await getRow(row.dataset.repo) : null);
     rows.forEach((row, index) => renderRow(row, results[index]));
 
     updateDataDate(results.filter(Boolean));

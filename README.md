@@ -2,7 +2,7 @@
 
 Personal portfolio and project status page served by GitHub Pages from the root of `main`. There is no build step. From the repository root, run `python -m http.server 8000` and open `http://localhost:8000` to preview it.
 
-`index.html` contains the terminal-style project table and the dated GitHub snapshot with 48-month text sparklines. `styles.css` handles the phosphor-green palette in both color schemes, and `status.js` refreshes the rows from the public GitHub REST API. The 15-minute session cache also prevents repeated requests after a failure. The page works from the HTML snapshot with JavaScript off or the API unavailable.
+`index.html` contains the About section and the project table with dated, 48-month commit sparklines. `styles.css` handles both color schemes, and `status.js` refreshes the public rows from the GitHub REST API. The csportfolio row uses a snapshot from its local Git history. The 15-minute session cache also prevents repeated requests after a failure. The page works from the HTML snapshot with JavaScript off or the API unavailable.
 
 ## Custom domain
 
