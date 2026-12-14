@@ -131,7 +131,7 @@
         }
       }
     } else {
-      for (const entry of row.querySelector(".bars").dataset.counts.split(" ")) {
+      for (const entry of row.querySelector(".sparkline").dataset.counts.split(" ")) {
         const [date, count] = entry.split(":");
         counts.set(getMonth(date), Number(count));
       }
@@ -140,36 +140,36 @@
   }
 
   function renderActivity(row, activity, start, end, peak) {
-    const chart = row.querySelector(".bars");
-    const path = [];
+    const chart = row.querySelector(".sparkline");
+    const blocks = "▁▂▃▄▅▆▇█";
+    let glyphs = "";
     const labels = [];
     let total = 0;
     const first = Math.max(start, activity.start);
     const last = Math.min(end, activity.end);
 
-    for (let month = first; month <= last; month++) {
+    for (let month = start; month <= end; month++) {
+      if (month < first || month > last) {
+        glyphs += "-";
+        continue;
+      }
       const count = activity.counts.get(month);
-      if (!count) continue;
-      const x = (month - start) * 10 + 5;
-      const top = 35 - Math.max(3, 34 * count / peak);
-      path.push(`M${x} 35V${Number(top.toFixed(2))}`);
+      if (!count) {
+        glyphs += ".";
+        continue;
+      }
+      glyphs += blocks[Math.ceil(count * blocks.length / peak) - 1];
       labels.push(`${monthFormat.format(dateFromMonth(month))}: ${count}`);
       total += count;
     }
 
-    chart.querySelector(".chart-columns").setAttribute("d", path.join(" "));
+    chart.firstElementChild.replaceChildren(...glyphs.split(/([▁-█]+)/).map((part, index) => {
+      if (index % 2 === 0) return part;
+      const blockRun = document.createElementNS(chart.namespaceURI, "tspan");
+      blockRun.textContent = part;
+      return blockRun;
+    }));
     const hasCoverage = first <= last;
-    const left = (first - start) * 10;
-    const right = (last - start + 1) * 10;
-    chart.querySelector(".chart-baseline").setAttribute("d", hasCoverage ? `M${left} 35H${right}` : "");
-    const unchecked = [];
-    if (!hasCoverage) {
-      unchecked.push("M0 35H480");
-    } else {
-      if (first > start) unchecked.push(`M0 35H${left}`);
-      if (last < end) unchecked.push(`M${right} 35H480`);
-    }
-    chart.querySelector(".chart-unchecked").setAttribute("d", unchecked.join(" "));
     const range = `${monthFormat.format(dateFromMonth(start))} to ${monthFormat.format(dateFromMonth(end))}`;
     const coverage = !hasCoverage ? " No coverage in this range."
       : first !== start || last !== end
